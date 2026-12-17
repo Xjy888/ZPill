@@ -124,10 +124,9 @@ Widget embeddedVideoViewBuilder(
     );
   }
   if (Platform.operatingSystem == 'ohos') {
-    return OhosView(
-      viewType: 'zpill/video-view',
-      onPlatformViewCreated: onCreated,
-    );
+    // iOS-only build fork: stock Flutter has no OhosView symbol, so this
+    // HarmonyOS-only branch is stubbed out at compile time.
+    return const SizedBox.expand();
   }
   // 门禁外平台(supportsEmbeddedView=false):空占位,不应走到。
   return const SizedBox.expand();
